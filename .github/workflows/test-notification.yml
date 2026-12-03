@@ -1,0 +1,21 @@
+name: Test notification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test push notification to ntfy
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          curl --fail --silent --show-error \
+            --request POST \
+            --data "Prova notifiche: GitHub riesce a inviare messaggi a questo topic." \
+            --header "Title: Prova avvisi surf" \
+            "https://ntfy.sh/${NTFY_TOPIC}"
