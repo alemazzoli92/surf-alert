@@ -240,7 +240,7 @@ def main() -> None:
     result = requests.post(
         f"https://ntfy.sh/{topic}",
         data=message.encode("utf-8"),
-       headers={"Title": f"Surf alert Ostia - confidence {agreement}/3", "Priority": "default", "Tags": "ocean"},,
+        headers={"Title": f"Surf alert Ostia - confidence {agreement}/3", "Priority": "default", "Tags": "ocean"},
         timeout=30,
     )
     result.raise_for_status()
@@ -253,3 +253,4 @@ if __name__ == "__main__":
     except requests.RequestException as exc:
         print(f"Request failed: {exc}", file=sys.stderr)
         raise SystemExit(1)
+
