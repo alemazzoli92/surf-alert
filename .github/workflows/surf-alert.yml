@@ -2,7 +2,11 @@ name: Surf alert
 
 on:
   schedule:
-    - cron: "17 6 * * *"
+    # Two checks per day, in Rome local time (automatic DST handling).
+    - cron: "17 7 * * *"
+      timezone: "Europe/Rome"
+    - cron: "17 18 * * *"
+      timezone: "Europe/Rome"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +27,4 @@ jobs:
           SURF_LONGITUDE: ${{ secrets.SURF_LONGITUDE }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MIN_WAVE_HEIGHT_M: ${{ vars.MIN_WAVE_HEIGHT_M }}
-          MAX_WAVE_HEIGHT_M: ${{ vars.MAX_WAVE_HEIGHT_M }}
-          MIN_WAVE_PERIOD_S: ${{ vars.MIN_WAVE_PERIOD_S }}
           MAX_WIND_KMH: ${{ vars.MAX_WIND_KMH }}
