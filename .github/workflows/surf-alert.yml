@@ -3,7 +3,7 @@ name: Surf alert
 on:
   schedule:
     # Two checks per day, in Rome local time (automatic DST handling).
-    - cron: "10 22 * * *"
+    - cron: "23 7 * * *"
       timezone: "Europe/Rome"
     - cron: "23 18 * * *"
       timezone: "Europe/Rome"
